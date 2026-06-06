@@ -16,6 +16,22 @@ app.add_middleware(
 
 model = joblib.load("fatigue_model.pkl")
 
+print("MODEL LOADED")
+
+test = pd.DataFrame(
+    [[0.4, 0.87, 0.40]],
+    columns=[
+        "blink_rate",
+        "avg_ear",
+        "ear_variance"
+    ]
+)
+
+print(
+    "STARTUP TEST:",
+    model.predict_proba(test)
+)
+
 labels = {
     0: "Fatigued",
     1: "Focused",
