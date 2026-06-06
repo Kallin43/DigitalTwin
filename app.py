@@ -47,6 +47,15 @@ def predict(
 
     confidence = round(float(max(probs)) * 100, 2)
 
+    print("Received:")
+    print("blink_rate =", blink_rate)
+    print("avg_ear =", avg_ear)
+    print("ear_variance =", ear_variance)
+
+    print("Probabilities =", probs)
+    print("Prediction =", prediction)
+    print("Confidence =", confidence)
+
     return {
         "prediction": prediction,
         "confidence": confidence,
