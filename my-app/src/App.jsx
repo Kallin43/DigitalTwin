@@ -314,6 +314,8 @@ function App() {
       const blinkRate =
         blinkTimestampsRef.current
           .length * 4;
+      const adjustedEAR = avgEAR * 2;
+      const adjustedVariance = variance * 100;
       console.log(
         "Blink Rate:",
         blinkRate
@@ -334,8 +336,8 @@ function App() {
           await fetch(
             "https://digitaltwin-mi4f.onrender.com/predict" +
             `?blink_rate=${blinkRate}` +
-            `&avg_ear=${avgEAR}` +
-            `&ear_variance=${variance}`,
+            `&avg_ear=${adjustedEAR}` +
+            `&ear_variance=${adjustedVariance}`,
             {
               method: "POST"
             }
@@ -362,6 +364,8 @@ function App() {
         );
 
       }
+      earHistoryRef.current = [];
+      blinkTimestampsRef.current = [];
     }
 
   const getStatusBg = () => {
@@ -395,7 +399,16 @@ function App() {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-zinc-400 animate-pulse"></div>
-            <span className="text-xs uppercase tracking-[0.2em] text-zinc-500">SYSTEM ACTIVE</span>
+
+            <div className="flex flex-col">
+              <span className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+                SYSTEM ACTIVE
+              </span>
+
+              <span className="text-xs text-zinc-500">
+                Built and Developed by Noel Kallingal
+              </span>
+            </div>
           </div>
         </div>
       </header>
