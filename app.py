@@ -8,7 +8,10 @@ app = FastAPI(title="Cognitive State Detection API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5174"],
+    allow_origins=[
+        "http://localhost:5174",
+        "https://digital-twin-zeta-beige.vercel.app/",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
