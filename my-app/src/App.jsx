@@ -332,16 +332,14 @@ function App() {
       );
       try {
 
-        const response =
-          await fetch(
-            "https://digitaltwin-mi4f.onrender.com/predict" +
-            `?blink_rate=${blinkRate}` +
-            `&avg_ear=${adjustedEAR}` +
-            `&ear_variance=${adjustedVariance}`,
-            {
-              method: "POST"
-            }
-          );
+        const API_URL = import.meta.env.VITE_API_URL;
+
+        const response = await fetch(
+          `${API_URL}/predict?blink_rate=${blinkRate}&avg_ear=${avgEAR}&ear_variance=${variance}`,
+          {
+            method: "POST"
+          }
+        );
 
         const result =
           await response.json();
